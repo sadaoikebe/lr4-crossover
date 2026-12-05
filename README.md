@@ -29,6 +29,7 @@
 | `doc/footprints.md` | フットプリントの割り当てと、自作フットプリントの根拠 |
 | `lr4-crossover.kicad_pcb` | 基板（100 × 70 mm、部品配置済み） |
 | `doc/layout.md` | 基板レイアウトの考え方 |
+| `LICENSE` | CERN-OHL-P-2.0 の本文 |
 
 ## 想定するシステム
 
@@ -38,3 +39,9 @@
   → パワーアンプ 4ch（ステレオアンプ 2 台）
   → スピーカー（ネットワークなしの 2-way。ツイーター側に DC カットのコンデンサだけ入っている）
 ```
+
+## ライセンス
+
+このリポジトリは [CERN-OHL-P-2.0](LICENSE)（CERN Open Hardware Licence Version 2 - Permissive）で公開します。
+
+回路図と基板に埋め込まれている KiCad 標準ライブラリのシンボルとフットプリントは、KiCad ライブラリのライセンス（CC-BY-SA 4.0、設計への利用を認める例外つき）に従います。
