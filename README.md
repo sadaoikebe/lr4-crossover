@@ -6,6 +6,7 @@
 - クロス周波数: 約 2.89 kHz（3.9 kΩ と 10 nF）
 - オペアンプ: NE5532 ×6
 - パワーアンプ: TPA3118D2 ×2（D 級、BTL、4ch、ゲイン 20 dB）
+- 入力アッテネーター: 0 / −10 / −20 dB の 3 段切り替え（スライドスイッチ）
 - 電源: DC 24 V 単電源（AC アダプタ、3 A 以上を推奨）
 
 ## 現在の状態
@@ -26,8 +27,8 @@
 | `lr4-crossover.kicad_sch` | 回路図 |
 | `doc/design.md` | 回路設計と、その定数・構成にした理由 |
 | `doc/parts.md` | 部品表、JLCPCB での部品の選び方 |
-| `lr4.pretty/`、`fp-lib-table` | 自作フットプリント（RCA ジャック、DC ジャック）と、その登録 |
-| `lr4.kicad_sym`、`sym-lib-table` | 自作シンボル（TPA3118D2）と、その登録 |
+| `lr4.pretty/`、`fp-lib-table` | 自作フットプリント（RCA ジャック、DC ジャック、スライドスイッチ）と、その登録 |
+| `lr4.kicad_sym`、`sym-lib-table` | 自作シンボル（TPA3118D2、スライドスイッチ）と、その登録 |
 | `doc/footprints.md` | フットプリントの割り当てと、自作フットプリントの根拠 |
 | `lr4-crossover.kicad_pcb` | 基板（100 × 70 mm、配線済み。rev 1 の回路のもの） |
 | `doc/layout.md` | 基板レイアウトの考え方 |
