@@ -7,18 +7,32 @@
 | 部品 | フットプリント | LCSC |
 |---|---|---|
 | 抵抗（全種類） | `Resistor_SMD:R_0603_1608Metric` | 値ごと（`doc/parts.md`） |
-| コンデンサ 10 nF、100 nF | `Capacitor_SMD:C_0603_1608Metric` | C76599、C14663 |
+| コンデンサ 10 nF、100 nF、220 nF、1 nF | `Capacitor_SMD:C_0603_1608Metric` | C76599、C14663、C21120、C1588 |
 | コンデンサ 1 µF | `Capacitor_SMD:C_0805_2012Metric` | C28323 |
-| 電解 10 µF | `Capacitor_SMD:CP_Elec_5x5.4` | C4747971 |
 | 電解 100 µF | `Capacitor_SMD:CP_Elec_6.3x7.7` | C59934 |
+| 電解 470 µF | `Capacitor_SMD:CP_Elec_10x10` | C3350 |
+| TPA3118D2 | `Package_SO:HTSSOP-32-1EP_6.1x11mm_P0.65mm_EP5.2x11mm_Mask4.11x4.36mm_ThermalVias` | C46497 |
+| インダクタ 10 µH | `Inductor_SMD:L_Chilisin_BMRx00060630` | C2838340 |
+| ねじ式端子台 | `TerminalBlock:TerminalBlock_MaiXu_MX126-5.0-02P_1x02_P5.00mm` | C474881 |
 | NE5532 | `Package_SO:SOIC-8_3.9x4.9mm_P1.27mm` | C7426 |
-| SS14 | `Diode_SMD:D_SMA` | C2480 |
+| SS54 | `Diode_SMD:D_SMA` | C22452 |
+| B5819W | `Diode_SMD:D_SOD-123` | C8598 |
 | LED | `LED_SMD:LED_0603_1608Metric` | C2286 |
 | 半固定抵抗 | `Potentiometer_SMD:Potentiometer_Bourns_TC33X_Vertical` | C719176 |
 | RCA ジャック（2 段） | `lr4:RCA_LianXin_XDJK-0271-1650_2x1_Horizontal` | C7527522 |
 | DC ジャック | `lr4:BarrelJack_DC-005_2.0_Horizontal` | C16214 |
 
 `lr4` はこのリポジトリの `lr4.pretty` で、プロジェクトの `fp-lib-table` に登録してある（KiCad でプロジェクトを開けば自動で使える）。
+
+### rev 2 で足したフットプリントの未確認点
+
+どれも KiCad の標準ライブラリから選んだだけで、部品のデータシートの寸法とは照合していない。基板を作り直す前に確かめる。
+
+- **インダクタ**: BMQA00060630（7.3 × 6.8 mm）に、同じメーカーの BMRx00060630 用フットプリントを当てた。
+- **端子台**: KF301-5.0-2P に、5.0 mm ピッチの別メーカー品（MX126）用を当てた。ピン径と外形を確かめる。
+- **TPA3118D2**: 放熱パッドのビア付き。パッド寸法をデータシートの推奨と比べる。
+
+TPA3118D2 のシンボルは KiCad の標準ライブラリに無いので、`lr4.kicad_sym` に作った（ピン番号はデータシートの DAP パッケージの表による）。
 
 ## 自作したフットプリント（`lr4.pretty`）
 
@@ -46,5 +60,5 @@
 
 ## 基板レイアウトでの注意
 
-- 電解コンデンサ、SS14、LED、半固定抵抗は向き（極性）がある。KiCad のフットプリントはパッド 1 が +（電解）またはカソード（ダイオード、LED）。
+- 電解コンデンサ、SS54、B5819W、LED、半固定抵抗、TPA3118D2 は向き（極性）がある。KiCad のフットプリントはパッド 1 が +（電解）またはカソード（ダイオード、LED）。
 - JLCPCB の部品配置データは、KiCad の向きと JLCPCB の部品の向きがずれることがある。発注画面のプレビューで、極性のある部品とジャックの向きを確認する。
