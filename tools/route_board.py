@@ -274,8 +274,8 @@ a = pp('R32', WB); tr(WB, [pp('RV2', '2'), (a[0] + 0.55, C6Y + 4.85), a])
 u = lambda n: pp('U6', n)
 tr(OA6, [(u('1')[0], C6Y - 1.8), (u('2')[0], C6Y - 1.8)], 0.3)
 tr(OB6, [(u('6')[0], C6Y + 1.8), (u('7')[0], C6Y + 1.8)], 0.3)
-put('R16', 161.6, C6Y - 4.4, 'L', OA6); put('R33', 161.6, C6Y + 4.5, 'L', OB6)
-tr(OA6, [u('1'), (u('1')[0], C6Y - 4.1), (u('1')[0] + 0.3, C6Y - 4.4), pp('R16', OA6)])
+put('R16', 161.6, C6Y - 4.7, 'L', OA6); put('R33', 161.6, C6Y + 4.5, 'L', OB6)
+tr(OA6, [u('1'), (u('1')[0], C6Y - 4.4), (u('1')[0] + 0.3, C6Y - 4.7), pp('R16', OA6)])
 tr(OB6, [u('7'), (u('7')[0], C6Y + 3.9), (u('7')[0] + 0.6, C6Y + 4.5), pp('R33', OB6)])
 put('C34', 161.25, C6Y + 2.475, 'L', P24)
 tr(P24, [u('8'), pp('C34', P24)], 0.4)
@@ -286,7 +286,7 @@ tr(GND, [u('4'), (C6X - 2.75, C6Y - 2.475)], 0.4); via(GND, (C6X - 2.75, C6Y - 2
 XS = 180.0                         # PVCC spine (see the amplifier section)
 XSD = 177.2                        # SDZ line, left of the spine
 YF = Y_TL - 3.55                   # feeder of the tweeter L row
-put('R36', 163.6, C6Y - 1.5, 'U', P24); put('R37', 163.6, C6Y + 1.6, 'U', VREF)
+put('R36', 164.0, C6Y - 1.5, 'U', P24); put('R37', 164.0, C6Y + 1.6, 'U', VREF)
 place('C27', 169.6, 101.5, 0)      # + (pad 1) left
 place('C28', 169.6, 109.6, 0)
 put('R44', XSD, 96.0, 'R', PVCC)   # 10R from the spine, straddles the SDZ line
@@ -296,8 +296,9 @@ tr(P24, [pp('R44', P24), (c27[0], 96.0), c27], 0.5)
 tr(P24, [c27, (165.3, 103.1), (165.3, 106.6), (164.4, 107.5), pp('R36', P24)], 0.5)
 for q in ((174.8, 101.0), (174.8, 102.0)): via(GND, q)
 tr(GND, [pp('C27', '2'), (174.8, 101.5)], 1.0); tr(GND, [(174.8, 101.0), (174.8, 102.0)], 0.6)
-tr(P24, [pp('R36', P24), (161.6, C6Y - 2.7)], 0.4)
-neck(P24, 161.6, YF, C6Y - 0.5, [C6Y - 4.4], 0.4)                       # under R16 into the U6 pocket
+tr(P24, [pp('R36', P24), (162.9, C6Y - 1.7), (161.6, C6Y - 1.7)], 0.4)
+tr(P24, [(161.6, YF), (161.6, C6Y - 5.6)], 0.4)                          # under R16 and R52 into the U6 pocket
+tr(P24, [(161.6, C6Y - 5.6), (161.6, C6Y - 2.1)], 0.25); tr(P24, [(161.6, C6Y - 2.1), (161.6, C6Y - 0.5)], 0.4)
 tr(P24, [(161.6, YF), pp('C31', P24)], 0.4)
 neck(P24, XT, YF, Y_WL - 3.55, [Y_WL - 1.205], 0.5)                     # under R7 to the woofer L row
 tr(P24, [(XT, Y_WL - 3.55), pp('C30', P24)], 0.4)
@@ -317,7 +318,7 @@ tr(P24, [pp('R35', P24), (pp('R35', P24)[0], YF)], 0.3)
 gv((153.9, 96.4), pp('D2', GND))
 
 # ---------------------------------------------------------------- VREF
-vj = (163.6, C6Y + 0.05)
+vj = (164.0, C6Y + 0.05)
 tr(VREF, [pp('R36', VREF), pp('R37', VREF)], 0.4); tr(VREF, [vj, (165.6, vj[1]), pp('C28', '1')], 0.5)
 tr(GND, [pp('R37', GND), pp('C34', GND)], 0.3)
 for q in ((174.45, 109.1), (174.45, 110.1)): via(GND, q)
@@ -336,7 +337,7 @@ tr(VREF, [v3a, (v3a[0], YGV)], 0.3); tr(VREF, [v3b, (v3b[0], YGV)], 0.3)
 a = pp('R19', VREF); b = pp('R2', VREF)
 tr(VREF, [a, (xc, a[1] - 0.7), (xc, b[1] + 0.57), b])
 # branch 2: under R33 to the tweeter R row
-tr(VREF, [(164.7, vj[1]), (164.7, C6Y + 3.4), (164.6, C6Y + 3.5), (161.6, C6Y + 3.5), (161.6, C6Y + 9.7), (pp('R32', VREF)[0], C6Y + 9.7), pp('R32', VREF)], 0.3)
+tr(VREF, [(165.1, vj[1]), (165.1, C6Y + 3.0), (164.6, C6Y + 3.5), (161.6, C6Y + 3.5), (161.6, C6Y + 9.7), (pp('R32', VREF)[0], C6Y + 9.7), pp('R32', VREF)], 0.3)
 r3 = pp('RV2', '3'); tr(VREF, [r3, (r3[0], C6Y + 9.7)], 0.3)
 xr = pp('R32', VREF)[0]
 tr(VREF, [(xr, C6Y + 9.7), (xr, YV2 - 0.6), (xr - 0.6, YV2), (v5a[0], YV2), v5a], 0.3)
@@ -368,7 +369,7 @@ XJ = 222.1                         # speaker terminal pins (absolute)
 XHL, XHR = 176.2, 184.0            # signal hops under the spine: via columns
 XSY = 182.8                        # SYNC line, right of the spine
 
-def amp(U, yc, far_top, in_r, in_l):
+def amp(U, yc, far_top, in_r, ref_r, in_l, ref_l):
     L = lambda x, y: (XI + x, yc + y)
     n = lambda pin: net_of(U, str(pin))
     place(U, XI, yc, 0)
@@ -382,9 +383,9 @@ def amp(U, yc, far_top, in_r, in_l):
     cin = part(in_r, n(4)); put(cin, XI - 9.0, yc - 5.3, 'R', n(4))
     tr(n(4), [L(-3.65, py(4)), L(-5.4, py(4)), L(-5.4, -4.9), L(-5.8, -5.3), pp(cin, n(4))])
     tr(in_r, [pp(cin, in_r), L(-11.5, -5.3)]); hop(in_r, (XHL, yc - 5.3), L(-11.5, -5.3))
-    cg = part(GND, n(5)); put(cg, XI - 9.0, yc - 3.2, 'R', n(5))
+    cg = part(ref_r, n(5)); put(cg, XI - 9.0, yc - 3.2, 'R', n(5))
     tr(n(5), [L(-3.65, py(5)), L(-5.9, py(5)), L(-5.9, -2.8), L(-6.3, -3.2), pp(cg, n(5))])
-    gv(L(-11.3, -3.2), pp(cg, GND))
+    tr(ref_r, [pp(cg, ref_r), L(-11.5, -3.2)]); hop(ref_r, (XHL, yc - 3.2), L(-11.5, -3.2))
     # GVDD (pins 6 + 7)
     cv = part(GND, n(7), 'C'); put(cv, XI - 9.0, yc - 1.1, 'R', n(7))
     tr(n(7), [L(-3.65, py(6)), L(-3.65, py(7))], 0.4)
@@ -406,9 +407,9 @@ def amp(U, yc, far_top, in_r, in_l):
     cin = part(in_l, n(10)); put(cin, XI - 9.0, yc + 2.6, 'R', n(10))
     tr(n(10), [L(-3.65, py(10)), L(-5.4, py(10)), L(-5.4, 2.2), L(-5.8, 2.6), pp(cin, n(10))])
     tr(in_l, [pp(cin, in_l), L(-11.5, 2.6)]); hop(in_l, (XHL, yc + 2.6), L(-11.5, 2.6))
-    cg = part(GND, n(11)); put(cg, XI - 9.0, yc + 4.7, 'R', n(11))
+    cg = part(ref_l, n(11)); put(cg, XI - 9.0, yc + 4.7, 'R', n(11))
     tr(n(11), [L(-3.65, py(11)), L(-4.9, py(11)), L(-4.9, 4.3), L(-5.3, 4.7), pp(cg, n(11))])
-    gv(L(-11.3, 4.7), pp(cg, GND))
+    tr(ref_l, [pp(cg, ref_l), L(-11.5, 4.7)]); hop(ref_l, (XHL, yc + 4.7), L(-11.5, 4.7))
     # SYNC (pin 16) leaves under the end of the package
     tr('/SYNC', [L(-3.65, py(16)), L(-3.65, 5.9), L(-4.25, 6.5), (XSY, yc + 6.5)])
 
@@ -490,8 +491,8 @@ def amp(U, yc, far_top, in_r, in_l):
     return far, mid
 
 YC7, YC8 = 89.0, 131.0
-far7, mid7 = amp('U7', YC7, True, '/OUT_WL', '/OUT_TL')
-far8, mid8 = amp('U8', YC8, False, '/OUT_TR', '/OUT_WR')
+far7, mid7 = amp('U7', YC7, True, '/OUT_WL', '/REF_WL', '/OUT_TL', '/REF_TL')
+far8, mid8 = amp('U8', YC8, False, '/OUT_TR', '/REF_TR', '/OUT_WR', '/REF_WR')
 
 # supply: jack -> D1 -> C74 -> strip between the two ICs -> branch -> spine -> far ends
 YJ = 110.1
@@ -515,13 +516,22 @@ tr(SDZ, [(XSD, YC7 - 6.6), (XSD, YC8 - 6.6)], 0.25)
 tr('/SYNC', [(XSY, YC7 + 6.5), (XSY, YMB - 2.2)]); hop('/SYNC', (XSY, YMB - 2.2), (XSY, YMB + 2.2))
 tr('/SYNC', [(XSY, YMB + 2.2), (XSY, YC8 + 6.5)])
 
-# crossover outputs to the amplifier inputs
+# crossover outputs to the amplifier inputs. Each output travels as a pair with its return, which is tied to
+# ground through 100R next to the source, so the amplifier's differential input sees the crossover's ground.
+RWL, RTL, RTR, RWR = '/REF_WL', '/REF_TL', '/REF_TR', '/REF_WR'
+put('R51', 155.6, Y_WL + 0.4, 'R', RWL); gv((153.6, Y_WL + 0.9), pp('R51', GND))
+put('R54', 155.6, Y_WR + 0.4, 'R', RWR); gv((153.6, Y_WR + 0.9), pp('R54', GND))
+put('R52', 161.6, C6Y - 3.0, 'R', RTL); gv((159.95, C6Y - 1.8), pp('R52', GND))
+put('R53', 161.6, C6Y + 6.1, 'R', RTR); gv((159.8, C6Y + 6.1), pp('R53', GND))
 a = pp('R7', '/OUT_WL');  y = YC7 - 5.3; tr('/OUT_WL', [a, (XHL - abs(a[1] - y), a[1]), (XHL, y)], 0.3)
-a = pp('R16', '/OUT_TL'); y = YC7 + 2.6; tr('/OUT_TL', [a, (164.0, a[1]), (164.0, y + 1.6), (165.6, y), (XHL, y)], 0.3)
-a = pp('R33', '/OUT_TR'); y = YC8 - 5.3; tr('/OUT_TR', [a, (164.0, a[1]), (164.0, y - 0.1), (165.4, y + 1.3), (XHL - 1.3, y + 1.3), (XHL, y)], 0.3)
+a = pp('R51', RWL);       y = YC7 - 3.2; tr(RWL, [a, (a[0] + 0.8, a[1] - 0.8), (XHL - abs(a[1] - 0.8 - y), a[1] - 0.8), (XHL, y)], 0.3)
 a = pp('R24', '/OUT_WR'); y = YC8 + 2.6; tr('/OUT_WR', [a, (XHL - abs(a[1] - y), a[1]), (XHL, y)], 0.3)
-
-for q in ((170.5, 93.8), (173.0, 93.8), (168.0, 93.8), (158.6, 122.3)): via(GND, q)   # keeps enclosed pockets of the front pour connected
+a = pp('R54', RWR);       y = YC8 + 4.7; tr(RWR, [a, (a[0] + 0.8, a[1] - 0.8), (XHL - abs(a[1] - 0.8 - y), a[1] - 0.8), (XHL, y)], 0.3)
+a = pp('R16', '/OUT_TL'); y = YC7 + 2.6; tr('/OUT_TL', [a, (164.0, a[1]), (164.0, y + 1.6), (165.6, y), (XHL, y)], 0.3)
+a = pp('R52', RTL);       y = YC7 + 4.7; tr(RTL, [a, (163.0, a[1] - 0.4), (164.0, a[1] - 0.4), (164.6, a[1] - 1.0), (164.6, y + 1.6), (166.2, y), (XHL, y)], 0.3)
+a = pp('R33', '/OUT_TR'); y = YC8 - 5.3; tr('/OUT_TR', [a, (164.0, a[1]), (164.0, y - 0.1), (165.4, y + 1.3), (XHL - 1.3, y + 1.3), (XHL, y)], 0.3)
+a = pp('R53', RTR);       y = YC8 - 3.2; tr(RTR, [a, (163.4, a[1]), (163.4, y), (163.8, y + 0.4), (XHL - 0.4, y + 0.4), (XHL, y)], 0.3)
+for q in ((170.5, 94.85), (173.0, 94.85), (168.0, 94.85), (158.6, 122.3)): via(GND, q)   # keeps enclosed pockets of the front pour connected
 
 # ---------------------------------------------------------------- outline, mounting holes
 EDGE = pcbnew.Edge_Cuts
