@@ -7,8 +7,10 @@
 | 部品 | フットプリント | LCSC |
 |---|---|---|
 | 抵抗（全種類） | `Resistor_SMD:R_0603_1608Metric` | 値ごと（`doc/parts.md`） |
-| コンデンサ 10 nF、100 nF、220 nF、1 nF | `Capacitor_SMD:C_0603_1608Metric` | C76599、C14663、C21120、C1588 |
+| コンデンサ 100 pF〜470 nF、PLIMIT の 1 µF | `Capacitor_SMD:C_0603_1608Metric` | 値ごと（`doc/parts.md`） |
 | コンデンサ 1 µF | `Capacitor_SMD:C_0805_2012Metric` | C28323 |
+| 入力の 1 µF、PVCC の 10 µF | `Capacitor_SMD:C_1206_3216Metric` | C1848、C13585 |
+| スナバの抵抗（未実装） | `Resistor_SMD:R_0805_2012Metric` | — |
 | 電解 100 µF | `Capacitor_SMD:CP_Elec_6.3x7.7` | C59934 |
 | 電解 470 µF | `Capacitor_SMD:CP_Elec_10x10` | C3350 |
 | TPA3118D2 | `Package_SO:HTSSOP-32-1EP_6.1x11mm_P0.65mm_EP5.2x11mm_Mask4.11x4.36mm_ThermalVias` | C46497 |
@@ -16,9 +18,9 @@
 | ねじ式端子台 | `TerminalBlock:TerminalBlock_MaiXu_MX126-5.0-02P_1x02_P5.00mm` | C474881 |
 | NE5532 | `Package_SO:SOIC-8_3.9x4.9mm_P1.27mm` | C7426 |
 | SS54 | `Diode_SMD:D_SMA` | C22452 |
-| B5819W | `Diode_SMD:D_SOD-123` | C8598 |
-| ツェナー 16 V | `Diode_SMD:D_SOD-323` | C260887 |
-| MMBT3904 | `Package_TO_SOT_SMD:SOT-23` | C20526 |
+| MAX16052 | `Package_TO_SOT_SMD:SOT-23-6` | C143366 |
+| ヒューズ 5 A | `Fuse:Fuse_1206_3216Metric` | C2980745 |
+| 測定用の端子 | `TestPoint:TestPoint_Pad_D1.5mm` | —（パッドのみ） |
 | LED | `LED_SMD:LED_0603_1608Metric` | C2286 |
 | 半固定抵抗 | `Potentiometer_SMD:Potentiometer_Bourns_TC33X_Vertical` | C719176 |
 | RCA ジャック（2 段） | `lr4:RCA_LianXin_XDJK-0271-1650_2x1_Horizontal` | C7527522 |
@@ -37,6 +39,11 @@ KiCad の標準ライブラリのフットプリントを、部品のデータ�
 - 部品商社が配布している実装用パターンとの照合はしていない。
 
 TPA3118D2 のシンボルは KiCad の標準ライブラリに無いので、`lr4.kicad_sym` に作った（ピン番号はデータシートの DAP パッケージの表による）。
+
+### rev 3 で足したフットプリント
+
+- **MAX16052**: KiCad 標準の SOT-23-6。シンボルは `lr4.kicad_sym` に作った（ピン番号はデータシートの図による: 1 = EN、2 = GND、3 = IN、4 = OUT、5 = VCC、6 = CDELAY）。
+- **ヒューズ**、**1206 のコンデンサ**、**測定用の端子**（直径 1.5 mm のパッド）は KiCad 標準のもの。部品のデータシートの推奨パターンとは照合していない。
 
 ## 自作したフットプリント（`lr4.pretty`）
 

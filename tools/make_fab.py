@@ -31,7 +31,7 @@ with zipfile.ZipFile(os.path.join(FAB, NAME + '-gerber.zip'), 'w', zipfile.ZIP_D
 
 # placement list
 pos = os.path.join(FAB, 'pos.csv')
-run('pcb', 'export', 'pos', '-o', pos, '--format', 'csv', '--units', 'mm', '--side', 'front', PCB)
+run('pcb', 'export', 'pos', '-o', pos, '--format', 'csv', '--units', 'mm', '--side', 'front', '--exclude-dnp', PCB)
 rows = list(csv.DictReader(open(pos, encoding='utf-8')))
 with open(os.path.join(FAB, NAME + '-cpl.csv'), 'w', newline='', encoding='utf-8') as f:
     w = csv.writer(f); w.writerow(['Designator', 'Mid X', 'Mid Y', 'Layer', 'Rotation'])
@@ -44,8 +44,11 @@ net = os.path.join(FAB, 'netlist.net')
 run('sch', 'export', 'netlist', '--format', 'kicadsexpr', '-o', net, SCH)
 t = open(net, encoding='utf-8').read(); os.remove(net)
 groups = {}
+skipped = []
 for blk in re.findall(r'\(comp\s.*?\(tstamps', t, re.S):
     g = lambda k: (re.search(r'\(%s "([^"]*)"\)' % k, blk) or [None, ''])[1]
+    if re.search(r'\(property\s*\(name "(dnp|exclude_from_bom)"\)', blk):     # pads only (not fitted) and test points
+        skipped.append(g('ref')); continue
     lcsc = (re.search(r'\(property\s*\(name "LCSC"\)\s*\(value "([^"]*)"\)', blk) or [None, ''])[1]
     key = (g('value'), g('footprint').split(':')[-1], lcsc)
     groups.setdefault(key, []).append(g('ref'))
@@ -57,5 +60,6 @@ with open(os.path.join(FAB, NAME + '-bom.csv'), 'w', newline='', encoding='utf-8
         w.writerow([v, ','.join(sorted(refs, key=nat)), fp, l])
 placed = {r['Ref'] for r in rows}; inbom = {x for refs in groups.values() for x in refs}
 print('gerber files:', len(os.listdir(GER)), '| BOM lines:', len(groups), '| parts:', len(inbom), '| placements:', len(placed))
+print('not fitted / not in the BOM:', len(skipped))
 if missing: print('no part number:', missing)
 if placed != inbom: print('BOM / placement mismatch:', sorted(placed ^ inbom, key=nat))
