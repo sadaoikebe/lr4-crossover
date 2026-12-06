@@ -228,17 +228,17 @@ tr(BR, [(128.4, CY + 8.4), (129.4, CY + 9.4), (129.4, T_WR[1] - 1.4), (130.8, T_
 SX, SY = 104.2, 127.5
 place('SW1', SX, SY, -90)
 A2, A3, B2, B3 = 'Net-(SW1-A2)', 'Net-(SW1-A3)', 'Net-(SW1-B2)', 'Net-(SW1-B3)'
-put('R47', 109.2, 127.5, 'U', INR)              # 15k, straddles the ATT_R track
+put('R47', 109.2, 127.5, 'U', INR)              # 10k, straddles the ATT_R track
 put('R46', 109.1, 130.6, 'U', A2)               # 4.7k
-put('R45', 111.7, 131.425, 'L', A3)             # 2.2k to GND
+put('R45', 111.7, 131.425, 'L', A3)             # 5.6k to GND
 tr(INR, [pp('SW1', '1'), (107.2, 123.5), (109.2, 125.5), pp('R47', INR)], 0.3)
 tr(INR, [pp('J1', '3'), (110.9, 115.5), (110.9, 119.5), (106.9, 123.5), pp('SW1', '1')], 0.3)
 tr(A2, [pp('SW1', '3'), (108.3, 129.5), pp('R46', A2), pp('R47', A2)], 0.3)
 tr(A3, [pp('SW1', '4'), pp('R46', A3), pp('R45', A3)], 0.3)
 gv((113.8, 131.425), pp('R45', GND))
-put('R50', 113.6, 121.3, 'U', INL)              # 15k
+put('R50', 113.6, 121.3, 'U', INL)              # 10k
 put('R49', 113.6, 124.4, 'U', B2)               # 4.7k
-put('R48', 113.6, 127.5, 'U', B3)               # 2.2k to GND, straddles the ATT_R track
+put('R48', 113.6, 127.5, 'U', B3)               # 5.6k to GND, straddles the ATT_R track
 gv((113.6, 129.6), pp('R48', GND))
 tr(B2, [pp('R50', B2), pp('R49', B2)], 0.3); tr(B3, [pp('R49', B3), pp('R48', B3)], 0.3)
 tr(AR, [pp('SW1', '2'), (118.2, 127.5), (118.2, 118.2), pp('R18', AR)], 0.25)
@@ -618,7 +618,7 @@ ref('RV1', 156.4, C6Y - 11.0); ref('RV2', 158.6, C6Y + 8.2)
 for s_, Y in (('WOOFER L', Y_WL), ('TWEETER L', Y_TL), ('TWEETER R', Y_TR), ('WOOFER R', Y_WR)): text(s_, X - 8.2, Y - 5.9)
 text('IN', 104.5, CY - 11.0, 1.2, 0.18); text('L', 114.4, CY - 4.6); text('R', 113.5, CY + 4.0)
 text('ATT', 110.0, SY + 9.3, 1.2, 0.18)
-text('0 / -10 / -20 dB', 110.0, SY + 11.2, 0.9, 0.13); text('(lever up = 0 dB)', 110.0, SY + 12.8, 0.8, 0.12)
+text('0 / -6 / -12 dB', 110.0, SY + 11.2, 0.9, 0.13); text('(lever up = 0 dB)', 110.0, SY + 12.8, 0.8, 0.12)
 for J, s_ in (('WOOFER_L', 'WOOFER L'), ('TWEETER_L', 'TWEETER L'), ('TWEETER_R', 'TWEETER R'), ('WOOFER_R', 'WOOFER R')):
     j_ = [x for x in FP if COMP[x]['value'] == 'SPK_' + J][0]
     q = pp(j_, '2'); text(s_, 220.6, q[1] - 4.2, 0.9, 0.14)
