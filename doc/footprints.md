@@ -9,18 +9,19 @@
 | 抵抗（全種類） | `Resistor_SMD:R_0603_1608Metric` | 値ごと（`doc/parts.md`） |
 | コンデンサ 100 pF〜470 nF、PLIMIT の 1 µF | `Capacitor_SMD:C_0603_1608Metric` | 値ごと（`doc/parts.md`） |
 | コンデンサ 1 µF | `Capacitor_SMD:C_0805_2012Metric` | C28323 |
-| 入力の 1 µF、PVCC の 10 µF | `Capacitor_SMD:C_1206_3216Metric` | C1848、C13585 |
+| 入力の 1 µF、PVCC の 10 µF、低域補正の 100 nF（C0G） | `Capacitor_SMD:C_1206_3216Metric` | C1848、C13585、C97946 |
 | スナバの抵抗（未実装） | `Resistor_SMD:R_0805_2012Metric` | — |
 | ツイーター出力の補正の抵抗とコンデンサ（未実装） | `Resistor_SMD:R_1210_3225Metric`、`Capacitor_SMD:C_1210_3225Metric` | — |
 | 電解 100 µF | `Capacitor_SMD:CP_Elec_6.3x7.7` | C59934 |
 | 電解 470 µF | `Capacitor_SMD:CP_Elec_10x10` | C3350 |
 | TPA3118D2 | `Package_SO:HTSSOP-32-1EP_6.1x11mm_P0.65mm_EP5.2x11mm_Mask4.11x4.36mm_ThermalVias` | C46497 |
-| インダクタ 10 µH | `Inductor_SMD:L_Chilisin_BMRx00060630` | C2838340 |
+| インダクタ 10 µH（ツイーター用） | `Inductor_SMD:L_Chilisin_BMRx00060630` | C2838340 |
+| インダクタ 10 µH（ウーファー用、約 13 × 13 mm） | `Inductor_SMD:L_APV_APH1265` | C5273819 |
 | ねじ式端子台 | `TerminalBlock:TerminalBlock_MaiXu_MX126-5.0-02P_1x02_P5.00mm` | C474881 |
 | NE5532 | `Package_SO:SOIC-8_3.9x4.9mm_P1.27mm` | C7426 |
 | SS54 | `Diode_SMD:D_SMA` | C22452 |
 | MAX16052 | `Package_TO_SOT_SMD:SOT-23-6` | C143366 |
-| ヒューズ 5 A | `Fuse:Fuse_1206_3216Metric` | C2980745 |
+| ヒューズ 8 A | `Fuse:Fuse_1206_3216Metric` | C5383193 |
 | 測定用の端子 | `TestPoint:TestPoint_Pad_D1.5mm` | —（パッドのみ） |
 | LED | `LED_SMD:LED_0603_1608Metric` | C2286 |
 | 半固定抵抗 | `Potentiometer_SMD:Potentiometer_Bourns_TC33X_Vertical` | C719176 |
@@ -34,7 +35,8 @@
 
 KiCad の標準ライブラリのフットプリントを、部品のデータシートと照合した（2026-12-06）。3 つともそのまま使える。
 
-- **インダクタ**: BMQA00060630（7.3 × 6.8 × 2.8 mm）の推奨パターンは、パッド 2.35 × 3.5 mm・中心間隔 6.05 mm。BMRx00060630 用フットプリントのパッドと一致する。外形線は 0.1〜0.2 mm 小さく描かれている。
+- **インダクタ（ウーファー用）**: PSPMAA1265H のデータシートは入手できていない。部品データの寸法（13.2 × 12.8 mm）に近い KiCad 標準のフットプリント（APV APH1265 用。外形 13.25 × 12.8 mm、パッド 4.1 × 5.5 mm、中心間隔 10.6 mm）を使った。**発注前にデータシートの推奨パターンと照合する。**
+- **インダクタ（ツイーター用）**: BMQA00060630（7.3 × 6.8 × 2.8 mm）の推奨パターンは、パッド 2.35 × 3.5 mm・中心間隔 6.05 mm。BMRx00060630 用フットプリントのパッドと一致する。外形線は 0.1〜0.2 mm 小さく描かれている。
 - **端子台**: KF301-5.0-2P はピッチ 5.0 mm、ピン径 1.0 mm、推奨穴径 1.2〜1.3 mm。MX126 用フットプリント（穴径 1.3 mm）で合う。本体は幅 10.0 × 奥行き 7.6 mm で、ピン列は片面から 4.0 mm、反対の面から 3.6 mm。どちらが電線の差し込み側かは図面に書かれておらず、3.6 mm 側と読んだ（未確認）。
 - **TPA3118D2**: データシートには放熱パッドの寸法が 2 種類載っている（最大 4.11 × 4.36 mm と、最大 3.04 × 3.74 mm）。フットプリントの開口は大きいほうに合わせてあり、どちらの部品が来ても使える。ビアは 36 個、穴径 0.3 mm。
 - 部品商社が配布している実装用パターンとの照合はしていない。
