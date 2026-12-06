@@ -11,6 +11,7 @@
 | コンデンサ 1 µF | `Capacitor_SMD:C_0805_2012Metric` | C28323 |
 | 入力の 1 µF、PVCC の 10 µF | `Capacitor_SMD:C_1206_3216Metric` | C1848、C13585 |
 | スナバの抵抗（未実装） | `Resistor_SMD:R_0805_2012Metric` | — |
+| ツイーター出力の補正の抵抗とコンデンサ（未実装） | `Resistor_SMD:R_1210_3225Metric`、`Capacitor_SMD:C_1210_3225Metric` | — |
 | 電解 100 µF | `Capacitor_SMD:CP_Elec_6.3x7.7` | C59934 |
 | 電解 470 µF | `Capacitor_SMD:CP_Elec_10x10` | C3350 |
 | TPA3118D2 | `Package_SO:HTSSOP-32-1EP_6.1x11mm_P0.65mm_EP5.2x11mm_Mask4.11x4.36mm_ThermalVias` | C46497 |

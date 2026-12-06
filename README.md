@@ -13,10 +13,10 @@
 
 | 工程 | 状態 |
 |---|---|
-| 回路図 | rev 3（パワーアンプつき。机上レビューの指摘を反映。ERC 違反 0 件、ネットリスト確認済み） |
+| 回路図 | rev 4（パワーアンプつき。机上レビューの指摘を反映。ERC 違反 0 件、ネットリスト確認済み） |
 | 部品選定 | 完了（`doc/parts.md`） |
 | フットプリント割り当て | 完了（ジャック 2 種とスライドスイッチは自作。データシートと照合済み、現物とは未照合、`doc/footprints.md`） |
-| 基板レイアウト | 配置・配線済み（127 × 90 mm、2 層。DRC エラー 0 件、未配線 0 件、`doc/layout.md`）。実機では未確認 |
+| 基板レイアウト | 配置・配線済み（135 × 90 mm、2 層。DRC エラー 0 件、未配線 0 件、`doc/layout.md`）。実機では未確認 |
 | 発注用データ（Gerber、BOM、部品配置） | `tools/make_fab.py` で `fab/` に生成できる。部品の向きは JLCPCB の画面で未確認 |
 
 ## ファイル
@@ -30,7 +30,7 @@
 | `lr4.pretty/`、`fp-lib-table` | 自作フットプリント（RCA ジャック、DC ジャック、スライドスイッチ）と、その登録 |
 | `lr4.kicad_sym`、`sym-lib-table` | 自作シンボル（TPA3118D2、MAX16052、スライドスイッチ）と、その登録 |
 | `doc/footprints.md` | フットプリントの割り当てと、自作フットプリントの根拠 |
-| `lr4-crossover.kicad_pcb` | 基板（127 × 90 mm、2 層、配線済み） |
+| `lr4-crossover.kicad_pcb` | 基板（135 × 90 mm、2 層、配線済み） |
 | `doc/layout.md` | 基板レイアウトの考え方 |
 | `tools/route_board.py` | ネットリストから基板（配置・配線・ベタ・シルク）を生成するスクリプト |
 | `tools/make_fab.py` | 発注用データ（Gerber とドリルの zip、BOM、部品配置の CSV）を `fab/` に書き出すスクリプト |
@@ -47,11 +47,11 @@ python tools/make_fab.py
 | ファイル | 内容 |
 |---|---|
 | `lr4-crossover-gerber.zip` | Gerber 8 層分とドリル 2 ファイル |
-| `lr4-crossover-bom.csv` | 部品表（34 種類、155 個。全部品に LCSC 番号入り） |
-| `lr4-crossover-cpl.csv` | 部品配置（155 個、すべて表面） |
+| `lr4-crossover-bom.csv` | 部品表（43 種類、180 個。全部品に LCSC 番号入り） |
+| `lr4-crossover-cpl.csv` | 部品配置（180 個、すべて表面） |
 
 - 部品の回転角は KiCad の値のまま。JLCPCB の部品の向きとずれる部品（IC、電解コンデンサ、ダイオードなど）は、発注画面のプレビューで直す。
-- 基板の条件: 2 層、127 × 90 mm、厚さ 1.6 mm、銅箔 1 oz。
+- 基板の条件: 2 層、135 × 90 mm、厚さ 1.6 mm、銅箔 1 oz。
 
 ## 想定するシステム
 

@@ -129,7 +129,7 @@ def neck(net, x, y0, y1, yn, w):
     tr(net, [(x, y), (x, y1)], w)
 
 P24, VREF, GND, PVCC = '+24V', 'VREF', 'GND', 'PVCC'
-X0, X1, Y0, Y1 = 100.0, 227.0, 65.0, 155.0        # board outline
+X0, X1, Y0, Y1 = 100.0, 235.0, 65.0, 155.0        # board outline
 X = 142.0                                          # op-amp column of the filter rows
 Y_WL, Y_WR, Y_TL, Y_TR = 89.0, 103.0, 117.0, 131.0 # woofer rows on top (-> U7), tweeter rows below (-> U6 -> U8)
 XT = X + 10.4                                      # +24V trunk (passes under the output resistors of the woofer rows)
@@ -402,9 +402,10 @@ tr(DRV, [HW, HT])
 # ---------------------------------------------------------------- power amplifiers
 XI = 195.5                         # IC column
 YA = -0.325                        # the L channel pins mirror the R channel pins about this local y
-XL = 15.2                          # inductor column (local)
-XC = 20.9                          # output filter capacitors (local)
-XJ = 222.1                         # speaker terminal pins (absolute)
+XL = 18.5                          # inductor column (local)
+XC = XL + 5.7                      # output filter capacitors (local)
+XZ = XC + 3.3                      # pads for a series R-C across the speaker terminal (local)
+XJ = X1 - 4.9                      # speaker terminal pins (absolute)
 XHL, XHR = 176.2, XI - 11.2        # signal hops under the spine: via columns
 XSY = XI - 12.15                   # SYNC line, right of the spine
 YR1, YR2, YL1, YL2 = -5.3, -3.2, 5.56, 7.6      # input rows (local y): R+, R return, L+, L return
@@ -473,33 +474,33 @@ def amp(U, yc, far_top, in_r, ref_r, in_l, ref_l, sdz, flt, hsd, own):
         tr('/SYNC', [pin(16), L(-3.65, YSY - 0.6), L(-4.25, YSY), (XSY, yc + YSY)])
 
     # ----- right side: two bridge outputs, mirrored about YA
-    m = lambda y, s: y if s < 0 else 2 * YA - y
-    def snub(net, x, y1, y2, s, tap):
-        """R (0805) + C in a column leaving `net` away from the centre line; pads only"""
-        r = [x_ for x_ in FP if fp_is(x_, 'R_0805_2012Metric') and net in nets_of(x_)][0]
-        mid = other(r, net); c = part(mid, GND)
-        d = 'U' if s > 0 else 'D'
-        put(r, XI + x, yc + YA + s * y1, d, net); put(c, XI + x, yc + YA + s * y2, d, mid)
-        tr(net, [tap, pp(r, net)], 0.5); tr(mid, [pp(r, mid), pp(c, mid)], 0.4)
-        return pp(c, GND)
+    # Coordinates are (x, d): d is the distance from the line y = YA, growing towards the supply end of the package.
+    # Each output has pads for a snubber (R + C to ground) in the pocket between the two outputs, 4 to 5 mm of
+    # track from the pin; the capacitors' ground goes straight down to the back side.
     for s, po, bo, pi, bi in ((-1, 29, 30, 27, 26), (1, 21, 20, 23, 24)):
-        M = lambda x, y: L(x, m(y, s))
-        yLo, yLi = YA + s * 11.4, YA + s * 3.8
-        # outer output
-        no, nbo = n(po), n(bo)
-        tr(no, [L(3.65, py(po)), M(4.75, -2.925), M(6.9, -2.925), M(6.9, -3.525)], 0.4)
-        tr(no, [M(4.75, -2.85), M(6.9, -2.85)], 0.7)
-        tr(no, [M(6.9, -3.525), L(6.9, yLo)], 1.2)
-        tr(no, [L(6.9, yLo), L(XL - 3.025, yLo)], 1.5)
-        cb = part(no, nbo); put(cb, XI + 6.1, yc + m(-3.9, s), 'L', nbo)
-        tr(nbo, [L(3.65, py(bo)), M(4.9, -3.575), pp(cb, nbo)])
-        g = snub(no, 8.6, 13.0, 16.3, s, L(8.6, yLo)); gv((g[0] + 1.4, g[1]), g)
-        # inner output
-        ni_, nbi = n(pi), n(bi)
-        tr(ni_, [L(3.65, py(pi)), M(4.9, -1.625)], 0.4)
-        tr(ni_, [M(4.9, -1.825), M(8.4, -1.825), L(10.7, yLi)], 0.8)
-        tr(ni_, [L(10.7, yLi), L(XL - 3.025, yLi)], 1.2)
-        tr(ni_, [M(4.9, -1.625), M(4.9, -1.825)], 0.4)
+        D = lambda x, d: L(x, YA + s * d)
+        in_ = 'D' if s < 0 else 'U'                          # towards the centre line
+        def snubber(net, xr, dr, rdir, tap, w):
+            """R (0805) at (xr, dr) with its `net` pad facing rdir, then C (0603) to the ground bar at x = 12.425"""
+            r = [x_ for x_ in FP if fp_is(x_, 'R_0805_2012Metric') and net in nets_of(x_)][0]
+            mid = other(r, net); c = part(mid, GND)
+            put(r, *D(xr, dr), rdir, net); put(c, *D(11.65, dc[net]), 'L', mid)
+            tr(net, [tap, pp(r, net)], w); tr(mid, [pp(r, mid), pp(c, mid)], 0.4)
+            return pp(c, GND)
+        no, nbo, ni_, nbi = n(po), n(bo), n(pi), n(bi)
+        dc = {no: 5.45, ni_: 3.6125}
+        # outer output: out of the pin, up the riser at x = 6.9, across to the outer inductor
+        tr(no, [L(3.65, py(po)), D(4.75, 2.6), D(6.9, 2.6), D(6.9, 3.2)], 0.4)
+        tr(no, [D(4.75, 2.525), D(6.9, 2.525)], 0.7)
+        tr(no, [D(6.9, 3.2), D(6.9, 11.4)], 1.2)
+        tr(no, [D(6.9, 11.4), D(XL - 3.025, 11.4)], 1.5)
+        cb = part(no, nbo); put(cb, *D(6.1, 3.575), 'L', nbo)
+        tr(nbo, [L(3.65, py(bo)), D(4.9, 3.25), pp(cb, nbo)])
+        g1 = snubber(no, 8.3125, 5.45, 'L', D(6.9, 5.45), 0.8)
+        # inner output: straight out at d = 1.5, then up into the inner inductor
+        tr(ni_, [L(3.65, py(pi)), D(4.9, 1.3), D(4.9, 1.5)], 0.4)
+        tr(ni_, [D(4.9, 1.5), D(10.9, 1.5)], 0.8)
+        tr(ni_, [D(10.9, 1.5), D(XL - 5.3, 1.5), D(XL - 3.025, 3.775)], 1.2)
         cb = part(ni_, nbi)
         if s < 0:
             put(cb, XI + 6.1, yc - 0.5, 'L', nbi)
@@ -508,17 +509,18 @@ def amp(U, yc, far_top, in_r, ref_r, in_l, ref_l, sdz, flt, hsd, own):
         else:
             put(cb, XI + 9.15, yc - 0.2, 'L', nbi)
             tr(nbi, [L(3.65, py(bi)), L(7.5, py(bi)), L(7.9, -0.075), pp(cb, nbi)])
-            q = pp(cb, ni_); tr(ni_, [q, (q[0], yc + 1.175 + (q[0] - XI - 8.4))], 0.4)
-        g = snub(ni_, 9.65, 5.5, 8.8, s, L(10.7, yLi)); gv((g[0] - 1.4, g[1]), g)
+            q = pp(cb, ni_); tr(ni_, [q, (q[0], yc + YA + 1.5)], 0.4)
+        g2 = snubber(ni_, 8.7, 2.7, in_, D(8.7, 1.5), 0.8)
+        tr(GND, [g2, g1], 0.8); pv(D(12.425, 6.9), g1); pv(D(13.6, 4.5), D(12.425, 4.5))
         # inductors, filter capacitors, terminal
         ycen = YA + s * 7.6
         pair = {}
-        for nn, yL in ((no, yLo), (ni_, yLi)):
+        for nn, yL in ((no, YA + s * 11.4), (ni_, YA + s * 3.8)):
             ind = [x for x in FP if x.startswith('L') and nn in nets_of(x)][0]
             put(ind, XI + XL, yc + yL, 'L', nn)
             spk = other(ind, nn)
             d = 1 if ycen > yL else -1
-            cf = part(spk, GND)
+            cf = part(spk, GND, 'C')
             put(cf, XI + XC, yc + yL + d * 0.95, 'U' if d > 0 else 'D', spk)
             pv(L(XC, yL + d * 3.05), pp(cf, GND), 0.8)
             pair[yL] = spk
@@ -529,7 +531,15 @@ def amp(U, yc, far_top, in_r, ref_r, in_l, ref_l, sdz, flt, hsd, own):
         place(J, XJ, yc + ycen + 2.5, 90)
         for yL, k in ((yu, '2'), (yl, '1')):
             q = pp(J, k)
-            tr(pair[yL], [L(XL + 3.025, yL), L(XC + 1.2, yL), (XI + XC + 1.2 + abs(q[1] - yc - yL), q[1]), q], 1.5)
+            tr(pair[yL], [L(XL + 3.025, yL), L(XZ + 1.9, yL), (XI + XZ + 1.9 + abs(q[1] - yc - yL), q[1]), q], 1.5)
+        # series R-C across the terminal (pads only): two 1210 parts end to end between the two speaker tracks
+        zr = [x for x in FP if fp_is(x, 'R_1210_3225Metric') and nets_of(x) & set(pair.values())]
+        if zr:
+            r = zr[0]; ya = [y for y in pair if pair[y] in nets_of(r)][0]; yb = yu + yl - ya
+            mid = other(r, pair[ya]); c = part(mid, pair[yb]); sg = 1 if yb > ya else -1
+            put(r, XI + XZ, yc + ya + sg * 1.475, 'U' if sg > 0 else 'D', pair[ya])
+            put(c, XI + XZ, yc + yb - sg * 1.475, 'D' if sg > 0 else 'U', pair[yb])
+            tr(mid, [pp(r, mid), pp(c, mid)], 1.0)
 
     # ----- supply ends: ceramics from the PVCC pins straight to a ground tongue of the thermal pad
     for s, pins, caps in ((-1, (31, 32), ('1n', '100n')), (1, (19, 18, 17), ('1n', '100n', '1u'))):
@@ -593,26 +603,27 @@ YJ = 110.1
 XM = XI + 4.25                     # PVCC strip joining the facing ends of the two ICs
 YMB = 102.3                        # branch from the strip to the spine
 VJ = net_of('J4', '1')             # jack side of the fuse
-place('J4', 213.25, YJ, 180)
-put('F1', 210.35, YJ, 'U', VJ)
-place('D1', 205.6, YJ, 0)          # K (pad 1) left
+XE = X1 - 227.0                    # the jack, the fuse and the diode sit at the right edge
+place('J4', XE + 213.25, YJ, 180)
+put('F1', XE + 210.35, YJ, 'U', VJ)
+place('D1', XE + 205.6, YJ, 0)     # K (pad 1) left
 place('C74', XI + 0.25, YJ, 180)   # + (pad 1) right, on the strip
 j = pp('J4', '1'); f1 = pp('F1', VJ)
 tr(VJ, [j, (j[0], f1[1]), f1], 1.2)
-tr(VIN, [pp('F1', VIN), (208.6, 110.6), pp('D1', '2')], 1.0)
+tr(VIN, [pp('F1', VIN), (XE + 208.6, 110.6), pp('D1', '2')], 1.0)
 tr(PVCC, [pp('D1', '1'), (XM, YJ)], 3.2)
 tr(PVCC, [(XM, mid7), (XM, mid8)], 2.6)
 tr(PVCC, [(XM, YMB), (XS, YMB)], 3.0)
 tr(PVCC, [(XS, far7), (XS, far8)], 4.0)
 g = pp('C74', '2')
 for q in ((g[0] - 2.9, g[1] - 0.9), (g[0] - 2.9, g[1] + 0.9), (g[0], g[1] - 2.2), (g[0], g[1] + 2.2)): pv(q, g, 1.0)
-for q in ((219.5, YJ + 3.5), (221.8, YJ), (219.4, YJ - 4.8)): pv(q)
-tr(GND, [(219.5, YJ), (219.5, YJ + 3.5)], 1.2); tr(GND, [(219.5, YJ), (221.8, YJ)], 1.2); tr(GND, [(216.2, YJ - 4.8), (219.4, YJ - 4.8)], 1.2)
+for q in ((XE + 219.5, YJ + 3.5), (XE + 221.8, YJ), (XE + 219.4, YJ - 4.8)): pv(q)
+tr(GND, [(XE + 219.5, YJ), (XE + 219.5, YJ + 3.5)], 1.2); tr(GND, [(XE + 219.5, YJ), (XE + 221.8, YJ)], 1.2); tr(GND, [(XE + 216.2, YJ - 4.8), (XE + 219.4, YJ - 4.8)], 1.2)
 # the monitor's sense line: from the diode's anode, under the strip, along the gap between the ICs, under the spine
-put('R55', 207.5, 114.1, 'U', VIN); gv((207.5, 116.6), pp('R55', GND))            # bleeder
+put('R55', XE + 207.5, 114.1, 'U', VIN); gv((XE + 207.5, 116.6), pp('R55', GND))            # bleeder
 YS = 116.6
-tr(VIN, [pp('F1', VIN), (209.3, 112.6), (208.4, 112.6), pp('R55', VIN)], 0.3)
-tr(VIN, [pp('R55', VIN), (206.7, 112.3), (201.9, 112.3)], 0.25)
+tr(VIN, [pp('F1', VIN), (XE + 209.3, 112.6), (XE + 208.4, 112.6), pp('R55', VIN)], 0.3)
+tr(VIN, [pp('R55', VIN), (XE + 206.7, 112.3), (201.9, 112.3)], 0.25)
 hop(VIN, (201.9, 112.3), (197.6, YS))
 tr(VIN, [(197.6, YS), (184.9, YS)], 0.25)
 hop(VIN, (184.9, YS), (XHL, YS))
@@ -700,14 +711,14 @@ text('ATT', 110.0, SY + 9.3, 1.2, 0.18)
 text('0 / -6 / -12 dB', 110.0, SY + 11.2, 0.9, 0.13); text('(lever up = 0 dB)', 110.0, SY + 12.8, 0.8, 0.12)
 for J, s_ in (('WOOFER_L', 'WOOFER L'), ('TWEETER_L', 'TWEETER L'), ('TWEETER_R', 'TWEETER R'), ('WOOFER_R', 'WOOFER R')):
     j_ = [x for x in FP if COMP[x]['value'] == 'SPK_' + J][0]
-    q = pp(j_, '2'); text(s_, 220.6, q[1] - 4.2, 0.9, 0.14)
-text('DC 24V     SPK 4 - 8 OHM,  + = UPPER PIN', 203.0, Y0 + 2.6, 0.9, 0.13)
-text('F1 5A', 210.4, YJ + 4.2, 0.8, 0.12)
+    q = pp(j_, '2'); text(s_, XJ - 1.5, q[1] - 4.2, 0.9, 0.14)
+text('DC 24V     SPK 4 - 8 OHM,  + = UPPER PIN', XE + 203.0, Y0 + 2.6, 0.9, 0.13)
+text('F1 5A', XE + 210.4, YJ + 4.2, 0.8, 0.12)
 text('PWR', 161.2, YP + 4.6, 0.8, 0.12)
 text('FAULT', XI - 5.6, YC7 + YSD - 1.9, 0.8, 0.12); text('FAULT', XI - 5.6, YC8 + YSD - 1.9, 0.8, 0.12)
 TPN = {GND: 'GND', PVCC: 'PVCC', P24: '+24V', VREF: 'VREF', DRV: 'SDZ', '/SYNC': 'SYNC', OWL: 'WL', OWR: 'WR', OTL: 'TL', OTR: 'TR'}
 for r, (net, x, y) in TPS.items(): text(TPN[net], x, y - 1.7, 0.8, 0.12)
-text('LR4 CROSSOVER 2.89 kHz + 4CH AMP   rev 3', 139.0, Y0 + 3.6, 1.2, 0.18)
+text('LR4 CROSSOVER 2.89 kHz + 4CH AMP   rev 4', 139.0, Y0 + 3.6, 1.2, 0.18)
 
 # ---------------------------------------------------------------- zones
 def zone(layer):
