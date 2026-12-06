@@ -498,10 +498,11 @@ far8, mid8 = amp('U8', YC8, False, '/OUT_TR', '/REF_TR', '/OUT_WR', '/REF_WR')
 YJ = 110.1
 XM = XI + 4.25                     # PVCC strip joining the facing ends of the two ICs
 YMB = 102.3                        # branch from the strip to the spine
+VIN = '/VIN'                       # jack side of the reverse-polarity diode
 place('J4', 213.25, YJ, 180)
 place('D1', 208.0, YJ, 0)          # K (pad 1) left
 place('C74', XI + 0.25, YJ, 180)   # + (pad 1) right, on the strip
-tr('Net-(D1-A)', [pp('J4', '1'), pp('D1', '2')], 1.8)
+tr(VIN, [pp('J4', '1'), pp('D1', '2')], 1.8)
 tr(PVCC, [pp('D1', '1'), (XM, YJ)], 3.0)
 tr(PVCC, [(XM, mid7), (XM, mid8)], 2.6)
 tr(PVCC, [(XM, YMB), (XS, YMB)], 3.0)
@@ -510,6 +511,33 @@ g = pp('C74', '2')
 for q in ((g[0] - 2.9, g[1] - 0.9), (g[0] - 2.9, g[1] + 0.9), (g[0], g[1] - 2.2), (g[0], g[1] + 2.2)): pv(q, g, 1.0)
 for q in ((219.5, YJ + 3.5), (221.8, YJ), (219.4, YJ - 4.8)): pv(q)
 tr(GND, [(219.5, YJ), (219.5, YJ + 3.5)], 1.2); tr(GND, [(219.5, YJ), (221.8, YJ)], 1.2); tr(GND, [(216.2, YJ - 4.8), (219.4, YJ - 4.8)], 1.2)
+
+# supply-loss shutdown: Q1 is on while the jack voltage is above the zener threshold; when it is not, Q2 pulls SDZ low.
+# The sense line leaves the jack side of D1, crosses under the strip on the back and ends at the zener.
+NZ, NB, NX = 'Net-(D4-A)', 'Net-(Q1-B)', 'Net-(Q1-C)'
+YV = 114.6
+a = pp('D1', '2')
+put(part(VIN, GND), 203.6, YV + 0.825, 'U', VIN)                       # bleeder, on the sense line
+rb = part(VIN, GND)
+tr(VIN, [a, (a[0], YV), (202.3, YV)], 0.3)
+gv((204.9, YV + 1.65), pp(rb, GND))
+via(VIN, (202.3, YV)); via(VIN, (197.5, 116.5))
+tr(VIN, [(202.3, YV), (200.4, 116.5), (197.5, 116.5)], 0.25, Bk)
+YR = 117.3
+put('D4', 195.2, YR, 'R', VIN)
+tr(VIN, [(197.5, 116.5), (197.0, YR), pp('D4', VIN)], 0.3)
+rz, rg, rp = part(NZ, NB), part(NB, GND), part(PVCC, NX)
+put(rz, 192.0, YR, 'R', NZ); put(rg, 188.9, YR, 'R', NB)
+tr(NZ, [pp('D4', NZ), pp(rz, NZ)], 0.3)
+tr(NB, [pp(rz, NB), pp(rg, NB)], 0.3)
+place('Q1', 192.4, 119.9, 0); place('Q2', 188.6, 122.0, 270)
+b = pp('Q1', '1'); tr(NB, [(b[0], YR), b], 0.3)
+put(rp, 198.0, 119.6, 'R', PVCC)
+c = pp('Q1', '3'); tr(NX, [pp(rp, NX), (c[0] + 0.3, 119.6), c], 0.25)
+b = pp('Q2', '1'); tr(NX, [c, (c[0], 122.6), (b[0], 122.6), b], 0.25)
+e = pp('Q1', '2'); gv((e[0], e[1] + 0.9), e)
+e = pp('Q2', '2'); g = pp(rg, GND); gv((e[0], 119.2), e); tr(GND, [g, (e[0], 119.2)], 0.3)
+c = pp('Q2', '3'); tr(SDZ, [c, (c[0], YC8 - 6.6)], 0.25)
 
 # control lines
 tr(SDZ, [(XSD, YC7 - 6.6), (XSD, YC8 - 6.6)], 0.25)

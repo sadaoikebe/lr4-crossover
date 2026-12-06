@@ -17,6 +17,8 @@
 | NE5532 | `Package_SO:SOIC-8_3.9x4.9mm_P1.27mm` | C7426 |
 | SS54 | `Diode_SMD:D_SMA` | C22452 |
 | B5819W | `Diode_SMD:D_SOD-123` | C8598 |
+| ツェナー 16 V | `Diode_SMD:D_SOD-323` | C260887 |
+| MMBT3904 | `Package_TO_SOT_SMD:SOT-23` | C20526 |
 | LED | `LED_SMD:LED_0603_1608Metric` | C2286 |
 | 半固定抵抗 | `Potentiometer_SMD:Potentiometer_Bourns_TC33X_Vertical` | C719176 |
 | RCA ジャック（2 段） | `lr4:RCA_LianXin_XDJK-0271-1650_2x1_Horizontal` | C7527522 |

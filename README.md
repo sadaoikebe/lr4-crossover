@@ -47,8 +47,8 @@ python tools/make_fab.py
 | ファイル | 内容 |
 |---|---|
 | `lr4-crossover-gerber.zip` | Gerber 8 層分とドリル 2 ファイル |
-| `lr4-crossover-bom.csv` | 部品表（33 種類、148 個。全部品に LCSC 番号入り） |
-| `lr4-crossover-cpl.csv` | 部品配置（148 個、すべて表面） |
+| `lr4-crossover-bom.csv` | 部品表（36 種類、155 個。全部品に LCSC 番号入り） |
+| `lr4-crossover-cpl.csv` | 部品配置（155 個、すべて表面） |
 
 - 部品の回転角は KiCad の値のまま。JLCPCB の部品の向きとずれる部品（IC、電解コンデンサ、ダイオードなど）は、発注画面のプレビューで直す。
 - 基板の条件: 2 層、127 × 90 mm、厚さ 1.6 mm、銅箔 1 oz。
